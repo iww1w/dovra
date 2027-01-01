@@ -2,15 +2,18 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Довра — входные и межкомнатные двери в Кузнецке</title>
+  <title>Довра — входные и межкомнатные двери в Кузнецке · Демо</title>
   <meta name="description" content="Салон дверей на улице Радищева, 86 в Кузнецке. Каталог дверей, размеры и варианты отделки. Бесплатный замер и доставка, установка с гарантией.">
   <meta name="theme-color" content="#fcfaf7">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/intro.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" integrity="sha384-4iS1n8Z1UlwHJD6Y8RLu7cBBqAQ9Thu0FQRh4xnvg8RzloFgravBGLtT5uOanqKw" href="style.css">
+  <script defer integrity="sha384-XWU0WpXlGQfdKI6P+sBAKOHaPUgGgzwTEuQUp+yz7nkJre89YP4Yi5WohEi83Jzq" src="app.js"></script>
 </head>
 <body id="top">
 <noscript>Для просмотра каталога включите JavaScript. Телефон салона — <a href="tel:+79273833101">+7 927 383-31-01</a>.</noscript>
@@ -156,7 +159,7 @@
    <a href="#catalog">Каталог</a><a href="#service">Услуги</a><a href="#about">О салоне</a><a href="#contacts">Контакты</a>
    <a href="https://vk.com/tmk.proem" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
   </div>
-  <div class="footer-meta"><span>© Салон-магазин «Довра.ру»</span><span>Информация на сайте не является публичной офертой.</span><a href="https://dovra.ru/politika-konfidenczialnosti/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></div>
+  <div class="footer-meta"><span>© Салон-магазин «Довра.ру»</span><span>Демонстрационная версия. Информация на сайте не является публичной офертой.</span><a href="https://dovra.ru/politika-konfidenczialnosti/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></div>
  </div>
 </footer>
 <dialog id="modal" aria-labelledby="modal-title"><button class="x circle" data-close aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button><div id="panel"></div></dialog>
