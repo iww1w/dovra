@@ -1,0 +1,16 @@
+[Unit]
+After=network.target
+[Service]
+User=dovra
+WorkingDirectory=/opt/dovra
+ExecStart=/opt/dovra/venv/bin/python server/app.py
+Restart=on-failure
+MemoryMax=360M
+CPUQuota=70%
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/dovra
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+[Service]
+Type=oneshot
+ExecStart=/opt/dovra/venv/bin/certbot renew --cert-name 38.244.214.48 --quiet --deploy-hook "systemctl reload dovra-web"

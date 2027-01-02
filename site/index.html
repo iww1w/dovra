@@ -2,6 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="catalog-origin" content="https://38.244.214.48">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' https://38.244.214.48; connect-src 'self' https://38.244.214.48">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Довра — входные и межкомнатные двери в Кузнецке</title>
   <meta name="description" content="Салон дверей на улице Радищева, 86 в Кузнецке. Каталог дверей, размеры и варианты отделки. Бесплатный замер и доставка, установка с гарантией.">
@@ -9,8 +12,8 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/intro.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <noscript>Для просмотра каталога включите JavaScript. Телефон салона — <a href="tel:+79273833101">+7 927 383-31-01</a>.</noscript>
@@ -23,7 +26,7 @@
   <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
   <symbol id="ruler" viewBox="0 0 24 24"><path d="m2 16 14-14 6 6-14 14zm3-3 3 3m0-6 2 2m1-5 3 3m0-6 2 2"/></symbol>
-  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="tg" viewBox="0 0 24 24"><path d="M2 11 22 3l-4 18-8-6 7-7-10 5Z"/></symbol>
   <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7.5 10.5h6m-3-3v6"/></symbol>
   <symbol id="map" viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
   <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
@@ -40,11 +43,11 @@
    <a href="#service">Услуги</a>
    <a href="#about">О салоне</a>
    <a href="#contacts">Контакты</a>
-   <button class="btn primary mobile-call" data-inquiry="call">Заказать звонок</button>
+   <button class="btn primary mobile-call" data-inquiry="call">Связаться</button>
   </nav>
   <div class="actions">
    <a href="tel:+79273833101" class="phone" aria-label="Позвонить по номеру 8 927 383-31-01"><svg><use href="#phone"/></svg><span>+7 927 383-31-01</span></a>
-   <button class="btn header-btn" data-inquiry="call">Заказать звонок</button>
+   <button class="btn header-btn" data-inquiry="call">Связаться</button>
    <button id="nav-burger" aria-controls="nav" aria-expanded="false" aria-label="Меню"><svg><use href="#menu"/></svg></button>
   </div>
  </div>
@@ -117,14 +120,14 @@
   <div>
    <h2>Салон «Довра»</h2>
    <p>В нашем салоне в Кузнецке можно выбрать двери для квартиры, частного дома и хозяйственных построек. Покажем образцы покрытий, подберём фурнитуру и рассчитаем стоимость с установкой.</p>
-   <p>Также устанавливаем пластиковые окна, автоматические гаражные ворота, рольставни, автоматику и арки.</p>
+   <p>Также продаём и устанавливаем пластиковые окна, автоматические гаражные ворота, рольставни, автоматику и арки.</p>
    <button class="text-btn" data-inquiry="help">Получить консультацию</button>
   </div>
   <div>
    <h3>Как выбрать отделку</h3>
    <p>Доступно более 500 оттенков RAL, ламинация, зеркала и ковка. Варианты зависят от модели.</p>
    <div class="accordions">
-    <details><summary>Порошковая окраска</summary><p>Порошково-полимерное покрытие выдерживает перепады температур и устойчиво к царапинам. Для уличной двери можно выбрать матовую или глянцевую фактуру из более чем 200 цветов RAL.</p></details>
+    <details><summary>Порошковая окраска</summary><p>Порошково-полимерное покрытие устойчиво к выцветанию, выдерживает перепады температур и устойчиво к царапинам. Для уличной двери можно выбрать матовую или глянцевую фактуру из более чем 200 цветов RAL.</p></details>
     <details><summary>Панели МДФ</summary><p>Панели толщиной 10 или 16 мм с рисунком дуба, ореха, венге или ясеня. Для помещений с повышенной влажностью есть влагостойкие серии.</p></details>
     <details><summary>Экошпон и ламинатин</summary><p>Практичные покрытия с разными текстурами. Устойчивы к ударам и царапинам, подходят для повседневного использования.</p></details>
     <details><summary>Зеркала и ковка</summary><p>Зеркало на внутренней стороне двери помогает зрительно расширить небольшую прихожую. Для наружной стороны можно выбрать кованые детали ручной работы.</p></details>
@@ -139,7 +142,7 @@
      <div><svg><use href="#pin"/></svg><div><h3>Кузнецк, ул. Радищева, 86</h3><p>Пензенская область, внутри базы.<br>Идите по жёлтым указателям.</p></div></div>
      <div><svg><use href="#time"/></svg><div><div class="hours"><span>Вт – Пт</span> <b>09:00 – 17:00</b><span>Сб – Вс</span> <b>09:00 – 15:00</b><span>Пн</span> <b>Выходной</b></div></div></div>
      <div><svg><use href="#phone"/></svg><div class="phones"><a href="tel:+79273833101">+7 927 383-31-01</a><a href="tel:+79273833103">+7 927 383-31-03</a></div></div>
-     <div><svg><use href="#mail"/></svg><a href="mailto:kuzokno@mail.ru">kuzokno@mail.ru</a></div>
+     <div><svg><use href="#tg"/></svg><a href="https://t.me/eraklie" target="_blank" rel="noopener">Telegram · @eraklie</a></div>
     </div>
     <div class="directions">
      <button class="map" aria-label="Увеличить схему проезда в салон" data-map><img src="assets/route.jpg" alt="Схема проезда к салону с маршрутом по территории базы" loading="lazy"><span class="circle"><svg><use href="#zoom"/></svg></span></button>
@@ -154,9 +157,9 @@
   <div class="footer-top">
    <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="40" height="44">Довра</a>
    <a href="#catalog">Каталог</a><a href="#service">Услуги</a><a href="#about">О салоне</a><a href="#contacts">Контакты</a>
-   <a href="https://vk.com/tmk.proem" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+   <a href="https://t.me/eraklie" target="_blank" rel="noopener">Telegram</a>
   </div>
-  <div class="footer-meta"><span>© Салон-магазин «Довра.ру»</span><span>Информация на сайте не является публичной офертой.</span><a href="https://dovra.ru/politika-konfidenczialnosti/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></div>
+  <div class="footer-meta"><span>© Салон-магазин «Довра.ру»</span><span>Информация на сайте не является публичной офертой.</span><button data-privacy>Конфиденциальность</button></div>
  </div>
 </footer>
 <dialog id="modal" aria-labelledby="modal-title"><button class="x circle" data-close aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button><div id="panel"></div></dialog>

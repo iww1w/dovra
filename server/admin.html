@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Довра · Управление каталогом</title><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="admin.css"><script defer src="admin.js"></script></head>
+<body>
+<header><b>Довра</b><a href="https://iww1w.github.io/dovra/" target="_blank" rel="noopener">Открыть сайт ↗</a><button id="logout" hidden>Выйти</button></header>
+<main>
+<form id="login"><small>Кабинет владельца</small><h1>Вход в каталог</h1><label>Пароль<input type="password" autocomplete="current-password" required></label><button class="primary">Войти</button></form>
+<section id="editor" hidden>
+<div class="bar"><h1>Каталог</h1><button id="add">+ Раздел</button></div>
+<div class="layout"><nav></nav><select aria-label="Раздел каталога" id="sections"></select><article></article></div>
+<footer><span id="state"></span><button id="publish" class="primary" disabled>Опубликовать</button></footer>
+</section>
+</main>
+<dialog><form id="edit"><div class="bar"><h2></h2><button type="button" id="close" aria-label="Закрыть">×</button></div><div id="fields"></div><div id="photos"></div><label id="fileLabel">Загрузить фото · JPG, PNG, WebP до 12 МБ<input type="file" accept="image/jpeg,image/png,image/webp" id="file" multiple></label><input type="file" id="replacePhoto" accept="image/jpeg,image/png,image/webp" hidden><p id="hint"></p><div class="bar"><button type="button" id="remove">Удалить</button><button class="primary" id="save">В черновик</button></div></form></dialog>
+</body></html>

@@ -1,0 +1,16 @@
+@font-face{font-family:Manrope;src:url(/assets/manrope-cyr.woff2)}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 110px;max-width:1280px;font:500 16px/1.5 Manrope,Arial,sans-serif;background:#f7f5f0;color:#28241e}
+header,.bar,footer,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}header{padding:18px 0;border-bottom:1px solid #ded9d1}b{font-size:26px;margin-right:auto}a,small,#remove{color:#a44925}button,input,textarea,select{font:inherit;border-radius:12px;border:1px solid #ddd7ce;background:white;color:inherit;padding:10px 14px;max-width:100%}button{cursor:pointer;font-weight:650}button:hover{border-color:#bb5530}.primary{background:#ac4724;color:white;border:0}button:disabled{opacity:.5;cursor:default}
+#login,dialog{width:min(94%,490px);background:white;border:0;border-radius:24px;padding:26px}#login{margin:12vh auto}label{display:grid;gap:5px;margin:12px 0;font-size:14px}input,textarea,select{font-size:16px;width:100%;min-width:0}textarea{min-height:110px}
+.layout{display:grid;grid-template-columns:28% 1fr;gap:24px}nav button,.row{display:flex;align-items:center;width:100%;gap:12px;text-align:left;margin-bottom:8px;overflow-wrap:anywhere}nav .active{background:#312c26;color:white}img{width:58px;height:68px;object-fit:contain;background:#f4efe7;border-radius:8px}nav img{height:45px;width:45px;object-fit:cover}.row span{flex:1}.row small{display:block}article{min-width:0}h2{font-size:21px;overflow-wrap:anywhere;margin:8px 0}article>.bar{margin-bottom:20px;flex-wrap:wrap}
+footer{position:fixed;inset:auto 0 0;background:white;box-shadow:0 -4px 18px #412a1410;padding:16px 5%}dialog::backdrop{background:#281d13aa}dialog{max-height:92dvh}#photos .row{justify-content:flex-start;font-size:13px}#photos button{padding:7px}#hint,#state{font-size:14px;color:#625b50}
+@media(max-width:720px){.layout{display:block}nav{display:none}#sections{display:block;width:100%;margin-bottom:20px}header{font-size:13px}.bar{gap:6px}#photos .row{gap:6px}dialog{padding:15px}h1{font-size:26px}}
+
+@media(min-width:721px){#sections{display:none}}
+#photos .row{flex-wrap:wrap}
+#photos .row img{height:54px;width:44px}
+#save{margin-left:auto}
+#edit>.bar:first-child{position:sticky;top:-16px;background:white;z-index:1;padding:6px 0}
+#edit>.bar:last-child{position:sticky;bottom:-16px;background:white;z-index:1;padding:10px 0;border-top:1px solid #eee}
+#edit .bar button{font-size:15px}
+[hidden]{display:none!important}
