@@ -547,3 +547,16 @@ noscript{display:block;margin:20px}
  .choice .sample-thumb{aspect-ratio:.86}
  .choice .dialog-ctas{margin-top:15px}
 }
+#drop{max-height:70dvh;overflow:auto}
+.thumbnails{flex-wrap:wrap}
+.inquiry .note{margin:22px 0 0}
+.cat-label,.dialog-copy,.sample-card,.choice h2,.info h2,.model-info,.selection{overflow-wrap:anywhere}
+.dialog-copy{white-space:pre-line}
+#classic[hidden],#drop a[hidden]{display:none}
+@media(max-width:980px){
+ .actions .header-btn{display:inline-flex;font-size:.85rem;padding:0 12px;min-height:38px}
+ .actions .phone span{display:none}
+ .actions .phone svg{width:21px;height:21px}
+ .actions{gap:12px}
+}
+@media(max-width:380px){.actions .phone{display:none}.actions{gap:8px}}

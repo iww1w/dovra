@@ -2,62 +2,22 @@
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
 const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
-const models = [
-  {name:'Фантазия',color:'ПЭТ Родиум',surface:'ПЭТ',glass:16,solid:39,
-    desc:'Сдержанный серый оттенок и три прямоугольные секции. В остеклённой версии широкая верхняя вставка и узкая полоска над нижней филёнкой украшены гравировкой в виде ромбов.'},
-  {name:'Фантазия 1',color:'Софт айс',surface:'ПВХ-шпон',glass:17,solid:38,
-    desc:'Светлая дверь с прямым наличником и одной вытянутой вставкой. В варианте со стеклом оно занимает почти всю высоту полотна и пропускает свет из соседней комнаты.'},
-  {name:'Фантазия 2',color:'Софт айвори',surface:'ПВХ-шпон',glass:18,solid:37,
-    desc:'Полотно оттенка слоновой кости с рельефным обрамлением. Высокая верхняя секция со светлым сатинатом или глухой филёнкой сочетается с небольшой нижней панелью.'}
-];
-const categories = [
- {name:'Межкомнатные',title:'Межкомнатные двери',type:'room',pic:'09',desc:'Для спальни, гостиной и других комнат. Глухое полотно даёт больше уединения, а стеклянные вставки помогают осветить тёмный коридор. В этой категории представлена коллекция Classic.'},
- {name:'Входные в квартиру',title:'Входные двери в квартиру',type:'in',pic:'10',desc:'Стальные двери с рёбрами жёсткости и защитой от срезания петель. В салоне можно подобрать отделку со стороны прихожей, замки и наполнение.',facts:[['Толщина листа','1,8–2 мм'],['Наполнение','Минвата или ППУ'],['Замки','Сувальдные, цилиндровые']]},
- {name:'Уличные для дома',title:'Уличные двери с терморазрывом',type:'in',pic:'12',desc:'Входные двери для частных домов. Терморазрыв уменьшает передачу холода между наружной и внутренней частями конструкции. Порошковая окраска устойчива к перепадам температуры.',facts:[['Установка','На входе с улицы'],['Варианты отделки','Порошковая окраска, ковка']]},
- {name:'Пластиковые',title:'Пластиковые двери',type:'more',pic:'11',desc:'Двери из ПВХ для балкона или выхода на террасу. При выборе обсудите с мастером размер проёма, расположение ручки, площадь остекления и сторону открывания.'},
- {name:'Скрытого монтажа',title:'Двери скрытого монтажа',type:'room',pic:'14',desc:'Скрытая коробка позволяет установить полотно вровень со стеной без выступающих наличников. Чтобы подобрать отделку и подготовить проём, лучше согласовать конструкцию до завершения ремонта.'},
- {name:'Для хозпостроек',title:'Двери для хозяйственных построек',type:'more',pic:'13',desc:'Для подсобных помещений, сараев и мастерских. Подскажите, что будете проносить через проём, чтобы мастер помог выбрать ширину прохода и количество створок.'}
-];
-const hosted=false;
 const media=path=>'assets/'+path;
-const examples=[
- [],
- [
-  ['Графит','Тёмно-серый','Стальное полотно','Сатинированная ручка','Две тонкие линии делят матовое полотно на три секции. Светлая ручка и глазок хорошо видны на графитовом фоне.',[860,960],2050],
-  ['Орех','Тёмный орех','Панель под дерево','Чёрный матовый металл','Вертикальный рисунок ореха продолжается по всей высоте полотна. Узкая чёрная вставка сочетается с ручкой и тёмным обрамлением.',[860,960],2050],
-  ['Жемчуг','Сливочно-белый','Рельефная панель','Оттенок латуни','Классическая дверь для светлой прихожей. Фигурная рамка выделяет две филёнки, а ручка тёплого оттенка перекликается с глазком.',[880,980],2050]
- ],
- [
-  ['Север','Антрацит','Матовая окраска','Стальная скоба','Уличная дверь с терморазрывом и горизонтальными линиями. Длинная ручка контрастирует с тёмной поверхностью и хорошо заметна у входа.',[900,1000],2100],
-  ['Терра','Медовый дуб','Отделка под дуб','Чёрная скоба','Входная группа с узким боковым окном. Стекло пропускает дневной свет в прихожую, а вертикальный рисунок древесины подчёркивает высоту входа.',[1200,1400],2100],
-  ['Бристоль','Тёмно-зелёный','Рельефная окрашенная панель','Оттенок латуни','В верхнюю часть двери встроено фактурное стекло. Ниже расположены две филёнки и изогнутая ручка под латунь.',[900,1000],2100]
- ],
- [
-  ['Балкон','Белый','Профиль ПВХ','Белая ручка','Балконная дверь с остеклённой верхней частью и глухой нижней панелью. Ручка расположена на боковом профиле у границы стекла.',[700,800],2100],
-  ['Панорама','Антрацит','Профиль ПВХ','Тёмная ручка','Одна широкая прозрачная вставка открывает вид на террасу. Тонкий профиль тёмного цвета обрамляет стекло по всему периметру.',[800,900],2200],
-  ['Прованс','Белый','Две створки из ПВХ','Парные белые ручки','Двустворчатая дверь для выхода в сад. Белые перемычки образуют прямоугольный рисунок на стекле, две ручки сходятся в центре.',[1400,1500],2200]
- ],
- [
-  ['Лён','Тёплый белый','Под покраску','Чёрная ручка','Дверь без выступающих наличников окрашена в один тон со стеной. Контур полотна подчёркивают узкий зазор и лаконичная чёрная ручка.',[600,700,800,900],2000],
-  ['Шпон','Орех','Панель под орех','Чёрная ручка','Вертикальная текстура шпона продолжается на стеновых панелях. Закрытая дверь сливается с деревянной отделкой комнаты.',[700,800,900],2100],
-  ['Бетон','Серый камень','Под микроцемент','Матовый металл','Спокойная серая поверхность повторяет фактуру стены. Тонкий контур и серебристая ручка обозначают вход в комнату.',[700,800,900],2100]
- ],
- [
-  ['Вент','Светло-серый','Окрашенная сталь','Металлическая ручка','Одностворчатая дверь для подсобного помещения. В нижней части полотна расположена прямоугольная вентиляционная решётка.',[800,900],2000],
-  ['Блок','Графит','Окрашенная сталь','Чёрная ручка','Глухая одностворчатая дверь для небольшой мастерской или садовой постройки. Тёмная ручка и коробка подобраны в цвет полотна.',[800,900],2000],
-  ['Мастерская','Хвойный зелёный','Окрашенная сталь','Чёрная ручка','Широкая основная и узкая дополнительная створки. Полный проём пригодится, когда нужно занести в мастерскую габаритные вещи.',[1200,1500],2100]
- ]
-].map((rows,group)=>rows.map(([name,color,surface,handle,desc,widths,height],i)=>({
- name,color,surface,handle,desc,group,dimensions:widths.map(width=>width+' × '+height),
- face:media('door-'+group+'-'+i+'.webp'),detail:media('detail-'+group+'-'+i+'.webp')
-})));
-
+const originURL=location.hostname==='iww1w.github.io'?$('meta[name="catalog-origin"]').content:'';
+let categories=[],models=[];
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function prepare(value){
+ if(Array.isArray(value))return value.map(prepare);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,prepare(v)]));
+ if(typeof value!=='string')return value;
+ return escapeText(value.startsWith('/uploads/')?originURL+value:value);
+}
 const slides=[
  {title:'Двери для дома<br>и квартиры',desc:'Подберём и установим входные и межкомнатные двери. Замер и доставка бесплатно.',cat:0,x:67.5,y:53,label:'Межкомнатные двери'},
  {title:'Входные двери<br>для дома',desc:'Подберём уличную дверь с терморазрывом, защитным покрытием и подходящими замками.',cat:2,x:63,y:51,label:'Двери с терморазрывом'},
  {title:'Двери скрытого<br>монтажа',desc:'Установим полотно в одной плоскости со стеной. Подберём отделку под ваш интерьер.',cat:4,x:66,y:52,label:'Скрытые двери'}
 ];
-const inquiryNames={measure:'Бесплатный замер',price:'Узнать стоимость',call:'Заказать звонок',help:'Консультация'};
+const inquiryNames={measure:'Бесплатный замер',price:'Узнать стоимость',call:'Связаться с салоном',help:'Консультация'};
 const modal=$('#modal'),panel=$('#panel'),viewer=$('#viewer'),zoomPanel=$('#zoom-panel');
 let version=0,slide=0,viewGallery=null,largeGallery=null;
 let panelHistory=[];
@@ -122,11 +82,23 @@ document.addEventListener('keydown',e=>{
 function drawCategories(group){
  $('#cats').innerHTML=categories.map((c,id)=>{
    if(group!=='all'&&group!==c.type)return '';
-   return '<button class="cat" aria-label="'+c.title+'" data-category="'+id+'"><img src="'+media('cat'+id+'.webp')+'" alt=""><span class="cat-label">'+c.name+'<small>'+(id?'3 примера':'3 модели')+'</small></span><span class="circle">'+icon('plus')+'</span></button>';
+   return '<button class="cat" aria-label="'+c.title+'" data-category="'+id+'"><img src="'+c.cover+'" alt=""><span class="cat-label">'+c.name+'<small>'+(c.items.length?'В разделе: '+c.items.length:'Под заказ')+'</small></span><span class="circle">'+icon('plus')+'</span></button>';
  }).join('');
 }
-drop.lastElementChild.insertAdjacentHTML('beforebegin',categories.map((c,i)=>'<button data-category="'+i+'">'+c.name+'</button>').join(''));
-drawCategories('all');
+async function loadCatalog(){
+ async function read(path){
+   const res=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout(5500)});
+   if(!res.ok)throw Error('catalog');
+   return (await res.json()).categories;
+ }
+ const data=originURL?await read(originURL+'/catalog.json').catch(()=>read('catalog.json')):await read('catalog.json');
+ categories=prepare(data);
+ models=categories[0].items;
+ drop.lastElementChild.insertAdjacentHTML('beforebegin',categories.map((c,i)=>'<button data-category="'+i+'">'+c.name+'</button>').join(''));
+ drawCategories($('[data-filter][aria-pressed=true]').dataset.filter);
+ drawModels();
+}
+loadCatalog().catch(()=>{$('#cats').textContent='Каталог временно недоступен. Позвоните в салон или напишите в Telegram.'});
 $$('a[href="#catalog"]').forEach(el=>el.addEventListener('click',()=>{
  const all=$('[data-filter="all"]');if(all.getAttribute('aria-pressed')!=='true')all.click();
 }));
@@ -134,9 +106,11 @@ $$('[data-filter]').forEach(btn=>btn.onclick=()=>{
  $$('[data-filter]').forEach(b=>setToggle(b,b===btn));drawCategories(btn.dataset.filter)
 });
 function drawModels(){
- $('#models').innerHTML=models.map((m,i)=>'<button class="model" data-model="'+i+'"><span class="model-img"><img src="'+media('model'+(version?m.solid:m.glass)+'.webp')+'" alt="'+m.name+(version?' без стекла':' со стеклом')+'" loading="lazy"><span class="circle">'+icon('plus')+'</span></span><span class="model-info"><strong>'+m.name+'</strong><small>Classic · '+m.color+'</small><em>Размеры и фото</em></span></button>').join('');
+ const hits=models.map((m,i)=>({...m,i})).filter(m=>m.kind==='classic');
+ $('#classic').hidden=!hits.length;
+ $('#drop a[href="#classic"]').hidden=!hits.length;
+ $('#models').innerHTML=hits.map(m=>'<button class="model" data-model="'+m.i+'"><span class="model-img"><img src="'+m.photos[version]+'" alt="'+m.name+(version?' без стекла':' со стеклом')+'" loading="lazy"><span class="circle">'+icon('plus')+'</span></span><span class="model-info"><strong>'+m.name+'</strong><small>Classic · '+m.color+'</small><em>Размеры и фото</em></span></button>').join('');
 }
-drawModels();
 $$('[data-version]').forEach(btn=>btn.onclick=()=>{
  $$('[data-version]').forEach(b=>setToggle(b,b===btn));version=+btn.dataset.version;drawModels()
 });
@@ -201,61 +175,60 @@ function zoom(nodes,i,onPick){
 const facts=rows=>'<dl class="facts">'+rows.map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
 function category(group){
  const c=categories[group];
- const listing=group?examples[group]:models;
+ if(!c)return inquiry('help');
+ const listing=c.items;
  const cards=listing.map((m,i)=>{
-   const pic=group?m.face:media('model'+(version?m.solid:m.glass)+'.webp');
-   const label=group?m.dimensions[0]+' мм':'Коллекция Classic';
+   const pic=m.photos[m.kind==='classic'?version:0];
+   const label=m.kind==='classic'?'Коллекция Classic':m.kind==='example'?'Пример оформления':m.price||'Уточнить стоимость';
    return '<button class="sample-card" data-group="'+group+'" data-model="'+i+'" aria-label="Открыть модель '+m.name+'">'+
-    '<span class="sample-thumb '+(group?'':'classic-thumb')+'"><img src="'+pic+'" alt=""><span class="circle">'+icon('plus')+'</span></span>'+
-    '<strong>'+m.name+'</strong><span>'+m.color+'</span><span class="sample-size">'+label+'</span></button>';
+    '<span class="sample-thumb '+(m.kind==='classic'?'classic-thumb':'')+'"><img src="'+pic+'" alt=""><span class="circle">'+icon('plus')+'</span></span>'+
+    '<strong>'+m.name+'</strong><span>'+ (m.color||'')+'</span><span class="sample-size">'+label+'</span></button>';
  }).join('');
- const bottom=group?'Названия, размеры и изображения даны для примера. Наличие похожих дверей уточните в салоне.':'Выберите модель, чтобы сравнить глухой и остеклённый варианты.';
+ const bottom=listing.length?'Выберите дверь, чтобы посмотреть фото и характеристики.':'Подберём модель в салоне под ваши размеры.';
  showPanel('<section class="choice">'+
-  '<div class="choice-lead"><span class="kicker">'+(group?'Примеры оформления':'Коллекция Classic')+'</span>'+
+  '<div class="choice-lead"><span class="kicker">'+'Каталог дверей'+'</span>'+
   '<h2 id="modal-title">'+c.title+'</h2><p class="note">'+bottom+'</p></div>'+
   '<div class="sample-list">'+cards+'</div>'+
   '<div class="choice-more"><details><summary>О разделе и размерах</summary><p>'+c.desc+'</p>'+(c.facts?facts(c.facts):'')+
   '<p>Общий диапазон салона — от 600 × 1800 до 1500 × 2300 мм и более. Точный размер зависит от модели и проёма.</p></details>'+
   '<button class="album">'+icon('zoom')+'Фото раздела</button></div>'+
   '<div class="dialog-ctas"><button class="btn primary ask-price">Узнать стоимость</button><button class="btn outline ask-measure">Заказать замер</button></div></section>','choice-modal');
- const pics=[{src:media('cat'+group+'.webp'),alt:c.title,caption:'Визуализация категории'},{src:media('real'+c.pic+'.webp'),alt:c.title,caption:'Фото из каталога салона'}];
+ const pics=[{src:c.cover,alt:c.title,caption:'Обложка раздела'}];
+ if(c.pic)pics.push({src:media('real'+c.pic+'.webp'),alt:c.title,caption:'Фото из каталога салона'});
  $('.album').onclick=()=>zoom(pics,0);
  $('.ask-price').onclick=()=>inquiry('price',c.title);
  $('.ask-measure').onclick=()=>inquiry('measure',c.title);
 }
 function product(id,group=0){
- const m=group?examples[group][id]:models[id];
- const sizeOptions=group?m.dimensions:['600 × 2000','700 × 2000','800 × 2000','900 × 2000'];
+ const m=categories[group].items[id];
+ const classic=m.kind==='classic',example=m.kind==='example';
+ const sizeOptions=m.dimensions;
  const sizes=[...sizeOptions,'Свой размер'].map((s,i)=>'<button aria-pressed="false" data-size="'+i+'">'+s+'</button>').join('');
  const last=sizeOptions.length;
- const rows=group?[['Отделка',m.surface],['Цвет',m.color],['Фурнитура',m.handle]]:[['Покрытие',m.surface],['Цвет',m.color],['Полотно','<span id="leaf"></span>']];
- const heading=group?'Пример · '+categories[group].name:'Коллекция Classic';
- const sizing=group?'Размеры для примера, мм':'Размер полотна для расчёта, мм';
- const warning=group?'На фото — визуализация. Модель и размеры условные. Уточните в салоне, какой вариант подойдёт для вашего проёма.':'Справочно для серии — до 1000 мм в ширину и до 2400 мм в высоту. Возможность заказа подтвердит салон.';
+ const rows=[['Отделка',m.surface],['Цвет',m.color],['Фурнитура',m.handle],['Стоимость',m.price],['Полотно',classic?'<span id="leaf"></span>':'']].filter(row=>row[1]);
+ const heading=classic?'Коллекция Classic':(example?'Пример · ':'')+categories[group].name;
+ const sizing=example?'Размеры для примера, мм':'Размер полотна для расчёта, мм';
+ const warning=example?'На фото — визуализация. Модель и размеры условные.':'Возможность заказа нужного размера подтвердит салон.';
  showPanel('<div class="dialog-grid"><div class="gallery"></div><div class="info"><span class="kicker">'+heading+'</span>'+
   '<h2 id="modal-title">'+m.name+'</h2><p class="dialog-copy">'+m.desc+'</p>'+facts(rows)+
   '<div class="size-section"><h3 class="subhead">'+sizing+'</h3><div class="sizes" role="group" aria-label="Желаемый размер">'+sizes+'</div>'+
   '<div class="custom-size" hidden><label>Ширина, мм<input type="number" step="1" min="300" max="5000" inputmode="numeric" placeholder="800" required></label>'+
   '<span>×</span><label>Высота, мм<input type="number" step="1" min="500" max="5000" inputmode="numeric" placeholder="2000" required></label></div>'+
   '<p class="note">'+warning+'</p></div><div class="dialog-ctas"><button class="btn primary ask-price">Узнать стоимость</button>'+
-  '<button class="btn outline ask-measure">Заказать замер</button></div></div></div>','item product'+(group?' sample-product':''));
- let side=group?0:version,selection=-1;
- const pics=group?[
-   {src:m.face,alt:m.name+' — вид целиком',caption:'Общий вид · визуализация'},
-   {src:m.detail,alt:m.name+' — фурнитура',caption:'Детали · визуализация'}
- ]:[m.glass,m.solid,m.glass,m.solid].map((p,i)=>({
-    src:media('model'+p+'.webp'),room:i>1,product:true,
-    alt:m.name+(i%2?' без стекла':' со стеклом'),
+  '<button class="btn outline ask-measure">Заказать замер</button></div></div></div>','item product'+(classic?'':' sample-product'));
+ let side=classic?version:0,selection=-1;
+ const pics=classic?[0,1,0,1].map((p,i)=>({
+    src:m.photos[p],room:i>1,product:true,alt:m.name,
     caption:['Со стеклом','Глухое полотно','В интерьере · визуализация со стеклом','В интерьере · визуализация без стекла'][i]
- }));
- gallery(pics,side,n=>{if(!group){side=n%2;$('#leaf').textContent=side?'Глухое':'Светлый сатинат с гравировкой'}});
+ })) : m.photos.map((src,i)=>({src,alt:m.name,caption:(example?'Визуализация':'Фото')+' '+(i+1)}));
+ gallery(pics,side,n=>{if(classic){side=n%2;$('#leaf').textContent=side?'Глухое':'Светлый сатинат с гравировкой'}});
  const custom=$('.custom-size'),inputs=$$('input',custom);
  $$('.sizes button').forEach((b,i)=>b.onclick=()=>{
    selection=i===selection?-1:i;$$('.sizes button').forEach((btn,idx)=>setToggle(btn,idx===selection));
    custom.hidden=selection!==last;if(!custom.hidden)inputs[0].focus()
  });
  function request(kind){
-   const variant=group?'':(side?'глухая':'со стеклом');
+   const variant=!classic?'':(side?'глухая':'со стеклом');
    let selectionText='';
    if(selection===last){
     for(let n of inputs){
@@ -264,7 +237,7 @@ function product(id,group=0){
     }
     selectionText=inputs.map(n=>n.value).join(' × ')+' мм';
    }else if(selection>=0)selectionText=sizeOptions[selection]+' мм';
-   const name=group?categories[group].name+' · по примеру «'+m.name+'»':m.name;
+   const name=example?categories[group].name+' · по примеру «'+m.name+'»':m.name;
    inquiry(kind,[name,m.color,variant,selectionText].filter(Boolean).join(' · '))
  }
  $('.ask-price').onclick=()=>request('price');
@@ -272,90 +245,16 @@ function product(id,group=0){
 }
 function inquiry(kind,chosen=''){
  const title=inquiryNames[kind];
- const subjects={price:'Прошу рассчитать стоимость двери с установкой.',measure:'Хочу договориться о бесплатном замере.',call:'Прошу перезвонить мне.',help:'Мне нужна консультация по выбору двери.'};
- const hostedNotice='<label class="accept"><input type="checkbox" name="consent"><span>Разрешаю сохранить контакты и текст заявки для владельца этой версии сайта. Для прямой связи с салоном выберите почту или звонок.</span></label>';
- const emailNote='<p class="note">Заявка откроется в почтовом приложении. Проверьте текст и отправьте письмо на kuzokno@mail.ru.</p>';
- showPanel('<div class="inquiry"><h2 id="modal-title">'+title+'</h2>'+(chosen?'<p class="selection"></p>':'')+
-  '<a class="call-direct" href="tel:+79273833101">'+icon('phone')+'+7 927 383-31-01</a><p class="note">Вт – Пт с 9 до 17, Сб – Вс с 9 до 15. Пн — выходной.</p>'+
-  '<form id="request" method="post"><div class="field-pair"><label>Имя<input name="customer" required maxlength="70" autocomplete="given-name" placeholder="Как к вам обращаться"></label>'+
-  '<label>Телефон<input name="phone" type="tel" inputmode="tel" required maxlength="25" autocomplete="tel" placeholder="+7 900 000-00-00"></label></div>'+
-  '<label>Комментарий <span>по желанию</span><textarea rows="2" maxlength="700" name="comment" placeholder="Например, когда удобно позвонить"></textarea></label>'+
-  (hosted?hostedNotice:emailNote)+'<button class="btn primary submit-inquiry" type="submit">'+(hosted?'Оставить заявку':icon('mail')+'Подготовить письмо')+'</button>'+
-  '<div class="send-result" aria-live="polite"></div><div class="action-pair">'+(hosted?'<button class="send-mail" type="button">'+icon('mail')+'Написать в салон</button>':'')+
-  '<button type="button" class="copy-request">'+icon('copy')+'Скопировать заявку</button></div><div class="mail-result" role="status"></div></form>'+
-  '<a class="original" href="https://dovra.ru/kontakty/#wpcf7-f130-p70-o1" target="_blank" rel="noopener noreferrer">Открыть форму на dovra.ru</a></div>','contact-modal');
- if(chosen)$('.selection').textContent=chosen;
- const form=$('#request'),phone=form.elements.phone,customer=form.elements.customer,output=$('.mail-result');
- const feedback=$('.send-result'),consent=form.elements.consent,submit=$('.submit-inquiry');
- let id=null,previous='',busy=false,saved=false;
- form.oninput=()=>{
-   phone.setCustomValidity('');customer.setCustomValidity('');output.replaceChildren();
-   if(consent)consent.setCustomValidity('');
-   if(!saved&&!busy)feedback.replaceChildren()
- };
- function getPayload(){
-   const digits=phone.value.replace(/\D/g,'');
-   const valid=/^\+?[\d() -]{10,25}$/.test(phone.value)&&/^(?:7|8)?\d{10}$/.test(digits);
-   phone.setCustomValidity(valid?'':'Укажите телефон с кодом города или оператора.');
-   const name=customer.value.trim().normalize('NFC');
-   customer.setCustomValidity(/^[\p{L}][\p{L}\p{M} .’'\-]{0,69}$/u.test(name)?'':'Введите имя буквами.');
-   if(consent)consent.setCustomValidity('');
-   if(!form.reportValidity())return;
-   return {kind,selection:chosen,customer:name,phone:phone.value,comment:form.elements.comment.value.trim()}
- }
- function message(){
-   const data=getPayload();
-   return data?['Здравствуйте!',subjects[kind],chosen,'Имя: '+data.customer,'Телефон: '+data.phone,data.comment].filter(Boolean).join('\r\n'):'';
- }
- function mail(){
-   const body=message();if(!body)return;
-   location.href='mailto:kuzokno@mail.ru?subject='+encodeURIComponent(title+' — Довра')+'&body='+encodeURIComponent(body);
-   output.textContent='Если почта не открылась, скопируйте заявку и отправьте её в салон вручную на kuzokno@mail.ru.';
- }
- if(hosted)$('.send-mail').onclick=mail;
- form.onsubmit=async e=>{
-   e.preventDefault();
-   if(busy||saved)return;
-   if(!hosted){mail();return}
-   const data=getPayload();if(!data)return;
-   if(!consent.checked){
-    consent.setCustomValidity('Для сохранения заявки подтвердите согласие или выберите «Написать в салон».');
-    consent.reportValidity();return
-   }
-   const key=JSON.stringify(data);
-   if(previous!==key){id=crypto.randomUUID();previous=key}
-   busy=true;submit.textContent='Сохраняем…';feedback.textContent='';output.replaceChildren();
-   const fields=$$('input,textarea,button',form);
-   fields.forEach(x=>x.disabled=true);
-   try{
-    const res=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json','X-Dovra-Request':'1'},body:JSON.stringify({id,...data}),signal:AbortSignal.timeout(12000),redirect:'error'});
-    const response=await res.json();
-    if(res.ok&&response.code==='accepted'){
-      saved=true;submit.textContent='Заявка сохранена';
-      feedback.classList.add('success');
-      feedback.textContent='Владелец сайта увидит заявку в закрытом списке. Номер заявки — '+id.slice(0,8).toUpperCase()+'. В салон письмо не отправлялось.';
-    }else{
-      const reasons={401:'Войдите в аккаунт и попробуйте снова.',403:'Обновите страницу для отправки с сайта.',422:'Проверьте имя, телефон и комментарий.',429:'Слишком много заявок. Попробуйте через 10 минут.'};
-      feedback.textContent=reasons[res.status]||'Заявку не удалось сохранить. Можно написать в салон по почте.';
-    }
-   }catch{
-    feedback.textContent='Нет подтверждения от сервера. Проверьте соединение и повторите попытку или напишите на почту.';
-   }finally{
-    busy=false;
-    fields.forEach(x=>x.disabled=saved&&(x.matches('input,textarea')||x===submit));
-    if(!saved)submit.textContent='Повторить отправку';
-    if(feedback.isConnected)feedback.scrollIntoView({block:'nearest'});
-   }
- };
- $('.copy-request').onclick=async()=>{
-   const body=message();if(!body)return;
-   try{await navigator.clipboard.writeText(body);output.textContent='Заявка скопирована. Отправьте её на kuzokno@mail.ru.'}
-   catch{
-    output.textContent='Выделите и скопируйте текст заявки для отправки.';
-    const ta=document.createElement('textarea');ta.readOnly=true;ta.value=body;ta.rows=6;output.append(ta);ta.select()
-   }
- }
+ const plain=document.createElement('textarea');
+ plain.innerHTML=chosen;
+ const message=['Здравствуйте!',{measure:'Хочу записаться на замер.',price:'Подскажите стоимость с установкой.',help:'Помогите подобрать дверь.',call:'Хочу проконсультироваться.'}[kind],plain.value].filter(Boolean).join(' ');
+ showPanel('<div class="inquiry"><h2 id="modal-title">'+title+'</h2>'+(chosen?'<p class="selection">'+chosen+'</p>':'')+
+ '<a class="btn primary" target="_blank" rel="noopener" href="https://t.me/eraklie?text='+encodeURIComponent(message)+'">'+icon('tg')+'Написать @eraklie</a>'+
+ '<a class="btn outline" href="tel:+79273833101">'+icon('phone')+'+7 927 383-31-01</a>'+
+ '<a class="btn outline" href="tel:+79273833103">'+icon('phone')+'+7 927 383-31-03</a>'+
+ '<p class="note">Вт – Пт с 9 до 17 · Сб – Вс с 9 до 15<br>Понедельник — выходной</p></div>','contact-modal');
 }
+$('[data-privacy]').onclick=()=>showPanel('<div class="inquiry"><h2 id="modal-title">Конфиденциальность</h2><p class="dialog-copy">На сайте нет формы сбора заявок. При открытии страниц и фото серверы сайта и хостинга получают технические данные запроса, включая IP-адрес. Кнопка звонка открывает приложение телефона. При переходе в Telegram выбранная модель и размер могут попасть в черновик сообщения. Вы сами решаете, отправить ли его. Telegram и Яндекс Карты обрабатывают данные по своим правилам.</p><a class="call-direct" href="tel:+79273833101">+7 927 383-31-01</a></div>','contact-modal');
 document.addEventListener('click',e=>{
  const target=e.target.closest('[data-model],[data-category],[data-inquiry],[data-map]');
  if(!target)return;
